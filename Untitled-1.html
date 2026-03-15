@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>توقع الطقس - الكويت والسعودية</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        margin: 0;
+        padding: 0;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        min-height: 100vh;
+        background: linear-gradient(to right, #000046, #1CB5E0); /* خلفية مطر */
+        transition: background 1s ease;
+    }
+
+    .weather-container {
+        background: rgba(0,0,0,0.6);
+        padding: 30px 40px;
+        border-radius: 20px;
+        text-align: center;
+        width: 320px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        margin: 15px 0;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    .weather-result img {
+        width: 100px;
+    }
+
+    .weather-result p {
+        font-size: 16px;
+        margin: 6px 0;
+    }
+
+    .date-time {
+        margin-top: 10px;
+        font-size: 14px;
+        color: #ddd;
+    }
+</style>
+</head>
+<body>
+
+
+<div class="weather-container">
+    <h1>توقع الطقس - الكويت</h1>
+    <div class="weather-result">
+        <img src="https://openweathermap.org/img/wn/09d@2x.png" alt="مطر">
+        <p>الساعة: 10:00 صباحًا</p>
+        <p>حالة الطقس: مطر 🌧️</p>
+        <p>درجة الحرارة: 19°C</p>
+        <p>الرطوبة: 35%</p>
+        <p>الرياح: 5 متر/ثانية</p>
+    </div>
+    <div class="date-time" id="dateTimeKuwait"></div>
+</div>
+
+<div class="weather-container">
+    <h1>توقع الطقس - السعودية</h1>
+    <div class="weather-result">
+        <img src="https://openweathermap.org/img/wn/09n@2x.png" alt=" ليلي">
+        <p>الساعة: 10:00 مساءً</p>
+        <p>حالة الطقس:ليلي 🌧️🌙</p>
+        <p>درجة الحرارة: 26°C</p>
+        <p>الرطوبة: 35%</p>
+        <p>الرياح: 6 متر/ثانية</p>
+    </div>
+    <div class="date-time" id="dateTimeKSA"></div>
+</div>
+
+<script>
+    // عرض التاريخ والوقت الحالي لكل دولة
+    function updateDateTime() {
+        const now = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute:'2-digit' };
+        document.getElementById('dateTimeKuwait').innerText = now.toLocaleDateString('ar-EG', options);
+        document.getElementById('dateTimeKSA').innerText = now.toLocaleDateString('ar-EG', options);
+    }
+
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+</script>
+
+</body>
+</html>
